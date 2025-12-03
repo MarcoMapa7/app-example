@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login • Sistema</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">M</div>
+      <h1>MyCompany</h1>
+    </div>
+
+    <section class="card">
+      <h2>Entrar na conta</h2>
+      <p class="sub">Bem-vindo de volta — entre com suas credenciais</p>
+
+      <form id="loginForm" novalidate>
+        <label class="field">
+          <span>Email</span>
+          <input id="email" name="email" type="email" placeholder="seu@exemplo.com" required />
+        </label>
+
+        <label class="field">
+          <span>Senha</span>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" placeholder="••••••••" required />
+            <button type="button" class="toggle" id="togglePwd" aria-label="Mostrar senha">👁️</button>
+          </div>
+        </label>
+
+        <div class="row">
+          <label class="checkbox">
+            <input type="checkbox" id="remember" name="remember" />
+            <span>Lembrar-me</span>
+          </label>
+
+          <a class="link" href="#">Esqueci a senha</a>
+        </div>
+
+        <button type="submit" class="btn primary">Entrar</button>
+
+        <div class="divider">ou</div>
+
+        <button type="button" class="btn ghost">Entrar com Google</button>
+
+        <p class="small">Ainda não tem conta? <a href="#">Crie uma agora</a></p>
+      </form>
+    </section>
+
+    <footer class="info">
+      <p>© <span id="year"></span> MyCompany — Segurança e escalabilidade</p>
+    </footer>
+  </main>
+
+  <script>
+    // Pequena interatividade
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const toggle = document.getElementById('togglePwd');
+    const pwd = document.getElementById('password');
+    toggle.addEventListener('click', () => {
+      const isPwd = pwd.type === 'password';
+      pwd.type = isPwd ? 'text' : 'password';
+      toggle.textContent = isPwd ? '🙈' : '👁️';
+      toggle.setAttribute('aria-label', isPwd ? 'Ocultar senha' : 'Mostrar senha');
+    });
+
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // validação básica
+      const email = document.getElementById('email').value.trim();
+      const password = pwd.value.trim();
+      if (!email || !password) {
+        alert('Preencha email e senha.');
+        return;
+      }
+      // Simular login bem-sucedido
+      alert('Login simulado — aqui você faria a requisição ao servidor.');
+    });
+  </script>
+</body>
+</html>
+
